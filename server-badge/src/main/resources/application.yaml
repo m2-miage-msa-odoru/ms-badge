@@ -21,6 +21,14 @@ spring:
     username: ${DB_USERNAME:badge}
     password: ${DB_PASSWORD:badge}
 
+  rabbitmq:
+    host: ${RABBITMQ_HOST:rabbitmq}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:msuser_admin}
+    password: ${RABBITMQ_PASSWORD:msuser_mdp}
+    virtual-host: /
+    connection-timeout: 5000
+
   jpa:
     hibernate:
       ddl-auto: update

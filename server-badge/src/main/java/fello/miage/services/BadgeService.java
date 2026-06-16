@@ -4,6 +4,7 @@ import fello.miage.components.BadgeComponent;
 import fello.miage.exceptions.rest.BadgeAlreadyExistsException;
 import fello.miage.mappers.BadgeMapper;
 import fello.miage.mappers.BadgeageMapper;
+import fello.miage.messaging.producer.RabbitMQProducer;
 import fello.miage.modeles.BadgeEntity;
 import fello.miage.modeles.BadgeageEntity;
 import fello.miage.requests.AssocierBadgeRequest;
@@ -23,6 +24,7 @@ public class BadgeService {
     private final BadgeComponent badgeComponent;
     private final BadgeMapper badgeMapper;
     private final BadgeageMapper badgeageMapper;
+    private final RabbitMQProducer rabbitMQProducer;
 
     /**
      * Enregistre un badge à partir du numéro fourni.
@@ -78,6 +80,11 @@ public class BadgeService {
                 .email_utilisateur(badge.getEmail_utilisateur())
                 .build();
 
-        return badgeageMapper.toDTO(badgeComponent.saveBadgeage(toSave));
+        BadgeageEntity saved = badgeComponent.saveBadgeage(toSave);
+
+        // Publie un événement badgeage créé (alimente ms-stats)
+        rabbitMQProducer.publishBadgeageCreated(saved);
+
+        return badgeageMapper.toDTO(saved);
     }
 }

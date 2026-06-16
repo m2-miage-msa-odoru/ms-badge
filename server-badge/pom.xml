@@ -36,6 +36,12 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- ═══ MESSAGING (publication des événements de badgeage) ═══ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+
         <!--  Swagger/OpenAPI -->
         <dependency>
             <groupId>org.springdoc</groupId>
